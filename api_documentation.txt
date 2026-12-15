@@ -1,0 +1,45 @@
+books api documentation (CSE343 - lab 8)
+base url: http://localhost:5000
+
+--------------------------------------------------
+1. get all books
+method: GET
+url: /books
+description: returns a list of all books.
+response:
+  - 200 ok: array of book objects
+
+--------------------------------------------------
+2. get one book by id
+method: GET
+url: /books/:id
+example: /books/1
+description: returns a single book with the matching id.
+responses:
+  - 200 ok: the book object
+  - 404 not found: "Book not found"
+
+--------------------------------------------------
+3. add a new book
+method: POST
+url: /books
+description: adds a new book with the next id and available: true.
+request body (JSON):
+  {
+    "title": "dune",           (required)
+    "author": "frank herbert", (required)
+    "year": 1965               (optional)
+  }
+responses:
+  - 201 created: the new book object
+  - 400 bad request: "Title and author are required"
+
+--------------------------------------------------
+4. delete a book
+method: DELETE
+url: /books/:id
+example: /books/1
+description: deletes the book with the matching id.
+responses:
+  - 200 ok: "Book deleted"
+  - 404 not found: "Book not found"
