@@ -1,4 +1,4 @@
-books api documentation (CSE343 - lab 8)
+books api documentation (CSE343 - lab 9)
 base url: http://localhost:5000
 
 --------------------------------------------------
